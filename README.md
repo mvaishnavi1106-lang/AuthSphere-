@@ -28,7 +28,7 @@ AuthSphere provides user authentication, role-based access control, account mana
 - Password reset functionality.
 - Token-based password recovery flow.
 
-*Note: Email delivery through SMTP is not configured yet. Reset links are currently available in the Flask terminal for local testing.*
+*Note: Password reset links are currently displayed in the Flask terminal for local testing. SMTP email delivery is not configured yet.*
 
 ### 👤 User Profile
 - View account details.
@@ -77,20 +77,20 @@ AuthSphere/
 └── README.md
 ```
 
-*The structure above is representative. Update filenames to match your final project.*
+
 
 ## ⚙️ Installation & Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <https://github.com/mvaishnavi1106-lang/AuthSphere-/tree/main>
+git clone https://github.com/mvaishnavi1106-lang/AuthSphere-.git
 ```
 
 ### 2. Navigate to the Project Folder
 
 ```bash
-cd AuthSphere
+cd AuthSphere-
 ```
 
 ### 3. Install Dependencies
@@ -113,7 +113,7 @@ Create the required tables using the SQL schema included with the project.
 
 Update your local configuration with your MySQL connection details.
 
-**Important:** Never upload real database passwords, email credentials, or secret keys to GitHub. Use environment variables for sensitive information.
+Configure the MySQL database credentials in your local configuration file before running the application. Never upload passwords or secret keys to GitHub.
 
 ### 6. Run the Application
 
@@ -126,9 +126,12 @@ Open your browser and visit:
 ```text
 http://127.0.0.1:5000/
 ```
-### Demo video
 
-https://drive.google.com/drive/folders/1cw3aOZKEq7M9qm5o0hvscioTg9YrYH_4
+
+### 🎥 Demo video
+
+▶️https://drive.google.com/drive/folders/1cw3aOZKEq7M9qm5o0hvscioTg9YrYH_4
+
 
 
 ## 🔒 Security Notes
@@ -141,12 +144,11 @@ https://drive.google.com/drive/folders/1cw3aOZKEq7M9qm5o0hvscioTg9YrYH_4
 
 ## 🎯 Project Objectives
 
-- Understand full-stack web application development.
-- Implement secure authentication workflows.
-- Work with relational databases using MySQL.
-- Apply session management and access control.
-- Develop practical web security features.
-
+- Implement secure user authentication and authorization.
+- Integrate Flask with MySQL for database management.
+- Apply role-based access control.
+- Implement session management and password security.
+- Monitor login activity and security events.
 ## 🚀 Future Enhancements
 
 - 📧 SMTP-based password recovery emails.
@@ -154,14 +156,10 @@ https://drive.google.com/drive/folders/1cw3aOZKEq7M9qm5o0hvscioTg9YrYH_4
 - 🔐 Two-factor authentication.
 - 📱 Improved responsive design.
 - 📈 Advanced security analytics.
+## 👩‍💻 Developed By
 
-## 👩‍💻 Internship Project
+**Muthu Vaishnavi S**
 
-**Internship Organization:** Prodigy InfoTech  
-**Domain:** Full-Stack Web Development  
+**Organization:** Prodigy InfoTech  
+**Internship Domain:** Full-Stack Web Development  
 **Project:** Task 01 – AuthSphere
-
- Muthu Vaishnavi S
----
-
-⭐ If you find this project interesting, feel free to explore the repository!
