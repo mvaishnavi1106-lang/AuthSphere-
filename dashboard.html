@@ -1,0 +1,206 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AuthSphere{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="dashboard-welcome">
+            <div>
+                <span class="dashboard-label">PERSONAL WORKSPACE</span>
+                <h1>Welcome to AuthSphere</h1>
+                <p>Manage your identity, account and security settings from one place.</p>
+            </div>
+
+            <div class="dashboard-status">
+                <span class="status-dot"></span>
+                Account Active
+            </div>
+        </div>
+
+        <div class="row g-4 mt-3">
+
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">👤</div>
+                    <h5>My Profile</h5>
+                    <p>View and update your personal account information.</p>
+                    <a href="{{ url_for('profile') }}" class="dashboard-link">
+                        Manage Profile →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">🔐</div>
+                    <h5>Account Security</h5>
+                    <p>Manage your password and protect your account.</p>
+                    <a href="{{ url_for('security') }}" class="dashboard-link">
+                        Manage Security →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">🛡️</div>
+                    <h5>Secure Access</h5>
+                    <p>Your account is protected by AuthSphere authentication.</p>
+                    <span class="security-status">Protected Account</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="account-overview mt-5">
+            <h4>Account Overview</h4>
+            <p>You are currently signed in to your AuthSphere account.</p>
+
+            <div class="overview-info">
+                <span>Account Status</span>
+                <strong>Active</strong>
+            </div>
+
+            <div class="overview-info">
+                <span>Access Level</span>
+                <strong>{{ session.get('user_role', 'user') | title }}</strong>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+{% if session.get("user_role") == "admin" and stats %}
+
+<!-- ADMIN SECURITY OVERVIEW -->
+<section class="security-activity-section mt-5">
+
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3>Security Activity</h3>
+                <p class="text-muted mb-0">
+                    Monitor authentication events and account access activity.
+                </p>
+            </div>
+
+            <span class="badge bg-primary">Admin Overview</span>
+        </div>
+
+        <!-- STATISTICS CARDS -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <h6 class="text-muted">Total Attempts</h6>
+                    <h3>{{ stats.total_attempts }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <h6 class="text-muted">Successful</h6>
+                    <h3 class="text-success">
+                        {{ stats.successful_attempts }}
+                    </h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <h6 class="text-muted">Failed</h6>
+                    <h3 class="text-danger">
+                        {{ stats.failed_attempts }}
+                    </h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm p-3 h-100">
+                    <h6 class="text-muted">Blocked</h6>
+                    <h3 class="text-warning">
+                        {{ stats.blocked_attempts }}
+                    </h3>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RECENT LOGIN ACTIVITY -->
+        <div class="card shadow-sm p-3">
+
+            <div class="mb-3">
+                <h5>Recent Login Activity</h5>
+                <p class="text-muted small mb-0">
+                    Latest 100 authentication records
+                </p>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>IP Address</th>
+                            <th>Date &amp; Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for activity in activities %}
+
+                        <tr>
+                            <td>{{ activity.id }}</td>
+                            <td>{{ activity.email }}</td>
+                            <td>{{ activity.ip_address or "Unknown" }}</td>
+                            <td>{{ activity.attempted_at }}</td>
+
+                            <td>
+                                {% if activity.attempt_status == "success" %}
+                                    <span class="badge bg-success">Success</span>
+                                {% elif activity.attempt_status == "failed" %}
+                                    <span class="badge bg-danger">Failed</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">Blocked</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                No login activity recorded yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+ 
+
+
+{% endblock %}

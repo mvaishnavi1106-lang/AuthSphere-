@@ -1,0 +1,86 @@
+ 
+{% extends "base.html" %}
+
+{% block title %}My Profile | AuthSphere{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+    <div class="container">
+
+        <div class="profile-header">
+            <span class="dashboard-label">ACCOUNT MANAGEMENT</span>
+            <h1>My Profile</h1>
+            <p>Manage your personal information and account details.</p>
+        </div>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+                <div class="profile-card">
+
+                    <div class="profile-card-heading">
+                        <div>
+                            <h4>Personal Information</h4>
+                            <p>Update the information associated with your account.</p>
+                        </div>
+                        <span class="profile-badge">USER PROFILE</span>
+                    </div>
+
+                    <form action="{{ url_for('profile') }}" method="POST">
+
+                        <div class="mb-3">
+                            <label for="full_name" class="form-label">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control auth-input"
+                                id="full_name"
+                                name="full_name"
+                                value="{{ user.full_name }}"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="email" class="form-label">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                class="form-control auth-input"
+                                id="email"
+                                value="{{ user.email }}"
+                                readonly
+                            >
+
+                            <small class="password-hint">
+                                Contact information changes will require verification.
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary auth-button">
+                            Save Changes
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-4 text-center">
+            <a href="{{ url_for('dashboard') }}" class="dashboard-link">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

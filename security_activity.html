@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Security Activity | AuthSphere{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2>Security Activity</h2>
+        <p class="text-muted">
+            Monitor authentication events and account access activity.
+        </p>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <h6>Total Attempts</h6>
+                <h3>{{ stats.total_attempts }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <h6>Successful</h6>
+                <h3 class="text-success">
+                    {{ stats.successful_attempts }}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <h6>Failed</h6>
+                <h3 class="text-danger">
+                    {{ stats.failed_attempts }}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <h6>Blocked</h6>
+                <h3 class="text-warning">
+                    {{ stats.blocked_attempts }}
+                </h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm p-3">
+
+        <h5 class="mb-3">Recent Login Activity</h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Email</th>
+                        <th>IP Address</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for activity in activities %}
+
+                    <tr>
+                        <td>{{ activity.id }}</td>
+                        <td>{{ activity.email }}</td>
+                        <td>{{ activity.ip_address or "Unknown" }}</td>
+                        <td>{{ activity.attempted_at }}</td>
+
+                        <td>
+                            {% if activity.attempt_status == "success" %}
+                                <span class="badge bg-success">Success</span>
+
+                            {% elif activity.attempt_status == "failed" %}
+                                <span class="badge bg-danger">Failed</span>
+
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Blocked</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            No login activity recorded yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
